@@ -67,6 +67,8 @@ jobs:
             --name "${FEED_NAME:-TimeTree}" \
             --baseline-url "$BASELINE" \
             ${MAX_DROP_RATIO:+--max-drop-ratio "$MAX_DROP_RATIO"}
+          
+          rm -f "_site/feed/${SLUG}/status.json"
 
           # Neutral root page so the site root isn't a 404 and doesn't leak the slug.
           printf '<!doctype html><meta charset="utf-8"><title>calendar</title><p>ok</p>\n' \
